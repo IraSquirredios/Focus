@@ -1,0 +1,141 @@
+.inputs {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.input_container {
+  width: calc(100% / 3 - 48px);
+  margin-bottom: 24px;
+  margin-right: 16px;
+}
+
+.input_label {
+  margin-bottom: 8px;
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.input {
+  padding: 12px;
+  width: 100%;
+  border: 1px solid #e2e3e6;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.input::placeholder {
+  color: #595d62;
+}
+
+.btns_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 48px;
+}
+
+.btn_back,
+.btn_search {
+  width: 300px;
+  font-size: 14px;
+  line-height: 24px;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.btn_back {
+  background-color: #f6f7fa;
+}
+
+.btn_search {
+  color: #fff;
+  background-color: #004ea8;
+}
+
+.btn_search:disabled {
+  opacity: 50%;
+}
+
+.search_toggle {
+  padding-top: 8px;
+  padding-bottom: 8px;
+  display: block;
+  color: #004ea8;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 24px;
+  margin-bottom: 48px;
+}
+
+.resutls_heading {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  margin-bottom: 8px;
+}
+
+.results_description {
+  color: #595d62;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  margin-bottom: 24px;
+}
+
+.results_list {
+  /* background-color: rgb(199, 198, 198); */
+  height: calc(100vh - 435px);
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+.results_list_smaller {
+  height: calc(100vh - 673px);
+}
+
+.results_list ::-webkit-scrollbar {
+  /* WebKit */
+  width: 0;
+  height: 0;
+}
+
+.btn_container {
+  width: calc(100% - 64px);
+  position: fixed;
+  left: 32px;
+  right: 32px;
+  bottom: 32px;
+  padding-top: 48px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn_right_container {
+  display: flex;
+}
+
+.btn {
+  padding: 8px;
+  text-align: center;
+  width: 300px;
+  color: #fff;
+  display: block;
+  border-radius: 8px;
+  background: #004ea8;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.btn:not(:last-of-type) {
+  margin-right: 48px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}

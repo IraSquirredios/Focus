@@ -1,0 +1,46 @@
+.loading {
+  padding-top: 302px;
+  height: calc(100vh - 180px);
+  display: flex;
+  justify-content: center;
+}
+
+.success {
+  height: calc(100vh - 180px);
+  display: flex;
+  padding-top: 240px;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page_img {
+  width: 134px;
+  height: 134px;
+}
+
+.page_heading {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  margin-bottom: 32px;
+}
+
+.page_btn,
+.additional_btn {
+  width: 300px;
+  background-color: var(--accent-color);
+  border-radius: 8px;
+  color: #fff;
+  text-align: center;
+  padding: 8px;
+}
+
+.additional_btn {
+  margin-top: 20px;
+  background-color: #f6f7fa;
+  color: var(--main-black);
+}
+
+.addiotional_info {
+  margin-bottom: 32px;
+}

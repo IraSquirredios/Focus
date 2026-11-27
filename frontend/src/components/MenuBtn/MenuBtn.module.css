@@ -1,0 +1,76 @@
+.container {
+  position: relative;
+  height: 40px;
+}
+
+.btn_other {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-color: #487BFE;
+  background-image: url('/imgs/employees/other-white.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.btn_other:hover {
+  border: 1px solid #487BFE;
+}
+
+.btn_other:active {
+  border: 1px solid #487BFE;
+}
+
+.btn_other_grey {
+  background-color: #ecedf0;
+  background-image: url('/imgs/employees/other.svg');
+}
+
+.btn_other_grey:hover,
+.btn_other_grey:active {
+  background-color: #d1d2d3;
+}
+
+.btn_other:disabled {
+  opacity: 0.5;
+}
+
+.btn_popup {
+  display: none;
+  z-index: 2;
+  position: absolute;
+  top: calc(100% + 5px);
+  /* bottom: 0; */
+  right: 0;
+  width: 237px;
+  background-color: #fff;
+  padding: 4px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 1px 0px rgba(0, 0, 0, 0.4), 0px 8px 24px -6px rgba(0, 0, 0, 0.16);
+}
+
+.btn_popup_option {
+  cursor: pointer;
+  padding: 8px 8px 8px 12px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.btn_popup_option_link {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.subLabel {
+  margin-left: 10px;
+  color: var(--accent-color);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}

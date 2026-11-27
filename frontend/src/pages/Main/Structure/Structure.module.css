@@ -1,0 +1,18 @@
+.container {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.employees {
+  /* margin-right: 40px; */
+  position: relative;
+}
+
+.vertical_line {
+  position: absolute;
+  left: 23px;
+  width: 1px;
+  height: 100%;
+  background-color: #d1d2d3;
+}

@@ -1,0 +1,59 @@
+.text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  margin-bottom: 8px;
+}
+
+.red {
+  color: #e65443;
+}
+
+.inputs_container {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.select_container,
+.date_container {
+  width: calc(100% / 2 - 16px);
+}
+
+.input_date {
+  padding: 12px;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid rgb(226, 227, 230);
+  border-radius: 8px;
+}
+
+.btns_container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+}
+
+.back_btn,
+.save_btn {
+  width: 300px;
+  font-size: 14px;
+  line-height: 24px;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.back_btn {
+  background-color: #f6f7fa;
+}
+
+.save_btn {
+  color: #fff;
+  background-color: #004ea8;
+}
+
+.save_btn:disabled {
+  opacity: 50%;
+}

@@ -1,0 +1,14 @@
+.button {
+  box-sizing: border-box;
+  background-color: #004ea8 !important;
+  width: 60px;
+  height: 32px !important;
+}
+
+.button button {
+  width: 60px;
+  height: 32px !important;
+}
+.button span span {
+  background-color: #fff;
+}

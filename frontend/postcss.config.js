@@ -1,0 +1,1 @@
+export default {plugins:{tailwindcss:{config:'./tailwind.standalone.cjs'},autoprefixer:{}}}

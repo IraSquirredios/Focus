@@ -1,0 +1,34 @@
+.task_card {
+    position: relative;
+}
+
+.additional_information {
+  position: absolute;
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  width: 200px;
+  background-color: #F6F7FA;
+  border: 1px solid #E2E3E6;
+  border-radius: 10%;
+  top: -100px;
+  left: 350px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.task_card:hover .additional_information {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.additional_information__title {
+  font-weight: 700;
+  margin: 0 10px 0 0;
+}

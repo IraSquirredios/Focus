@@ -1,0 +1,81 @@
+/* TODO: после рефакторинга CSS — заменить хардкод на переменные
+   (--color-text-secondary, --color-border-default, --color-bg-surface,
+   --color-success, --color-warning, --color-error). */
+
+.card {
+  height: 100%;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--main-black);
+  overflow-y: auto;
+}
+
+.header {
+  font-size: 16px;
+  font-weight: 500;
+  color: #595d62;
+  margin-bottom: 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  border: 1px solid #e2e3e6;
+  border-radius: 8px;
+  padding: 12px;
+  background: #fff;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.itemTitle {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--main-black);
+}
+
+.status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #ecedf0;
+  color: #595d62;
+  flex-shrink: 0;
+}
+
+.active {
+  background: #d4edda;
+  color: #155724;
+}
+
+.coming {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.blocked {
+  background: #f8d7da;
+  color: var(--error-color);
+}
+
+.itemDescription {
+  font-size: 13px;
+  line-height: 18px;
+  color: #595d62;
+}
+
+.empty {
+  font-size: 14px;
+  color: #595d62;
+}

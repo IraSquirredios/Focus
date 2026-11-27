@@ -1,0 +1,60 @@
+.tasks_container {
+  width: 1356px;
+  flex-shrink: 0;
+}
+
+.profile_toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.error_state,
+.loading_state, .tasks__no-list  {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 620px;
+  text-align: center;
+}
+
+.error_state h2 {
+  margin: 0 0 18px;
+  color: #252a35;
+  font-family: Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.error_state button {
+  min-width: 92px;
+  height: 40px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #4f75ff;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+.error_state button:hover {
+  background: #4168ea;
+}
+
+.error_state button:active {
+  transform: scale(0.98);
+}
+
+.loading_state, .tasks__no-list {
+  color: #7a7f87;
+  font-family: Arial, sans-serif;
+  font-size: 36px;
+}
+

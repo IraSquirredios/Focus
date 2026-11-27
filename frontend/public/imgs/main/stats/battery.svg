@@ -1,0 +1,20 @@
+<svg width="48.000000" height="48.000000" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<desc>
+			Created with Pixso.
+	</desc>
+	<defs>
+		<clipPath id="clip4_18955">
+			<rect id="icon" width="45.000000" height="29.000000" transform="translate(1.000000 10.000000)" fill="white" fill-opacity="0"/>
+		</clipPath>
+		<clipPath id="clip4_18956">
+			<rect id="battery" width="48.000000" height="48.000000" fill="white" fill-opacity="0"/>
+		</clipPath>
+	</defs>
+	<rect id="battery" width="48.000000" height="48.000000" fill="#FFFFFF" fill-opacity="0"/>
+	<g clip-path="url(#clip4_18956)">
+		<g clip-path="url(#clip4_18955)">
+			<path id="level" d="M10.22 10.81L38.81 10.81L38.81 37.18L10.22 37.18C6.36 37.18 3.22 34.04 3.22 30.18L3.22 17.81C3.22 13.95 6.36 10.81 10.22 10.81Z" fill="#5CBA61" fill-opacity="1.000000" fill-rule="evenodd"/>
+			<path id="Vector" d="M36.56 11.09C37.93 11.09 39.24 11.63 40.21 12.6C41.18 13.57 41.72 14.88 41.72 16.25L41.72 17.54C41.72 17.88 41.86 18.21 42.1 18.45C42.34 18.7 42.67 18.83 43.02 18.83C43.36 18.83 43.69 18.97 43.93 19.21C44.17 19.45 44.31 19.78 44.31 20.12L44.31 27.87C44.31 28.21 44.17 28.54 43.93 28.78C43.69 29.02 43.36 29.16 43.02 29.16C42.67 29.16 42.34 29.29 42.1 29.54C41.86 29.78 41.72 30.11 41.72 30.45L41.72 31.74C41.72 33.11 41.18 34.42 40.21 35.39C39.24 36.36 37.93 36.9 36.56 36.9L8.17 36.9C6.8 36.9 5.48 36.36 4.52 35.39C3.55 34.42 3 33.11 3 31.74L3 16.25C3 14.88 3.55 13.57 4.52 12.6C5.48 11.63 6.8 11.09 8.17 11.09L36.56 11.09Z" stroke="#181B21" stroke-opacity="1.000000" stroke-width="2.636364" stroke-linejoin="round"/>
+		</g>
+	</g>
+</svg>

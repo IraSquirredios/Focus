@@ -1,0 +1,8 @@
+.button_help {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-image: url('/imgs/components/info_btn.svg');
+  background-repeat: no-repeat;
+  background-color: #eceef4;
+}

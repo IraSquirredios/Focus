@@ -1,0 +1,63 @@
+* {
+  color: #181b21;
+}
+
+.polls_list {
+  padding-top: 20.5px;
+  height: calc(100vh - 290px);
+}
+
+.poll_container {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.poll_heading {
+  width: 400px;
+}
+
+.poll_title {
+  text-overflow: ellipsis;
+  white-space: preserve nowrap;
+  overflow: hidden;
+  color: #2e2e2e;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+.poll_desc {
+  color: #595d62;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  height: 24px;
+}
+
+.poll_date_container {
+  width: 158px;
+  text-align: center;
+}
+
+.poll_date {
+  color: #181b21;
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 8px;
+}
+
+.poll_date_subheading,
+.poll_result_sub {
+  color: #595d62;
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.poll_btns {
+  width: 164px;
+}

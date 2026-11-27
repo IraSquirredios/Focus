@@ -1,0 +1,112 @@
+* {
+  color: #2e2e2e;
+}
+
+/* common + exit */
+
+.container {
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: 0.5s;
+  z-index: 5;
+}
+
+.container.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.content {
+  padding: 40px;
+  border-radius: 16px;
+  background-color: #fff;
+  width: 640px;
+  transform: scale(0.5);
+  transition: 0.4s all;
+  position: relative;
+}
+
+.content.active {
+  transform: scale(1);
+}
+
+.heading {
+  margin-bottom: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 150%;
+}
+
+.text {
+  color: #7d7f84;
+  font-size: 16px;
+  line-height: 150%;
+}
+
+.btn_container {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn_cancel,
+.btn_exit,
+.btn_copy {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 150%;
+  border-radius: 6px;
+  text-align: center;
+  padding: 12px 0;
+}
+
+.btn_cancel {
+  width: 227px;
+  background-color: #eeeff2;
+  color: var(--accent-color-full);
+}
+
+.btn_exit {
+  width: 313px;
+  background-color: #004ea8;
+  color: #fff;
+}
+
+.btn_cross {
+  width: 24px;
+  height: 24px;
+  background-image: url('/imgs/icons/cross.svg');
+  background-repeat: no-repeat;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+/* publish */
+
+.input_url {
+  display: block;
+  width: 100%;
+  margin-top: 40px;
+  margin-bottom: 40px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: rgba(var(--accent-color), 0.05);
+  font-size: 18px;
+  line-height: 130%;
+}
+
+.btn_copy {
+  width: 100%;
+  color: #fff;
+  background-color: #004ea8;
+}

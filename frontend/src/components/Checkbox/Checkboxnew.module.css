@@ -1,0 +1,31 @@
+.label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.input {
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  margin-right: 12px;
+  border: 1px solid rgba(89, 93, 98, 1);
+  box-sizing: border-box;
+}
+
+.inputchecked {
+  background-image: url(/imgs/employees/checkmark.svg);
+  border: none !important;
+  background-color: var(--accent-color);
+  background-position: center;
+}
+
+.text {
+  color: rgba(24, 27, 33, 1);
+}
+
+.disabled {
+  opacity: 0.5;
+}

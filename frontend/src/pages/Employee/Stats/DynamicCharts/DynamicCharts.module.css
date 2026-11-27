@@ -1,0 +1,71 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100% !important;
+}
+
+.filters_container {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  height: 80px;
+  margin-bottom: 20px;
+}
+
+.filters {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.filters div {
+  margin-top: 0;
+}
+
+.empty_сhart_container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 16px;
+}
+
+.empty_сhart_container h3 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  margin-bottom: 10px;
+}
+
+.empty_сhart {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 450px;
+  background-color: #f6f7fa;
+  border-radius: 16px;
+  padding: 40px 15px;
+}
+
+.chart_container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.chart_container > div {
+  min-width: 0;
+}
+
+.chart_container > div:first-child {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}

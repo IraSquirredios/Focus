@@ -1,0 +1,147 @@
+* {
+  color: var(--main-black);
+}
+
+.container {
+  max-width: 100%;
+}
+
+.leader_plaque {
+  height: fit-content;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  border-radius: 20px;
+  background: #5cba61;
+  padding-left: 12px;
+  padding-right: 12px;
+  width: fit-content;
+}
+
+.person_description {
+  color: #595d62;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.person_btn_download {
+  width: 48px;
+  height: 48px;
+  background-image: url('/imgs/employees/employee/download_btn.svg');
+  background-repeat: no-repeat;
+  background-size: 100%;
+  margin-left: auto;
+}
+
+.content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.descriptors {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+}
+
+.charts > div:first-of-type {
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  height: 96px;
+  padding: 12px 20px;
+}
+
+.charts > div:first-of-type > div > p:nth-of-type(1) {
+  margin-bottom: 4px;
+}
+
+.charts > div:nth-of-type(2) {
+  border-radius: 16px;
+  display: flex;
+  height: 96px;
+  padding: 12px 20px;
+}
+
+.charts > div:nth-of-type(2) > div {
+  width: 100%;
+  min-width: 0;
+  background-repeat: no-repeat;
+  background-position: 100% 110%;
+}
+
+.charts > div:nth-of-type(3) {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  overflow-x: auto;
+}
+
+.descriptors {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.indicators_container {
+  width: 100%;
+  flex: 0 1 230px;
+}
+
+.dynamic_chart {
+  width: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media screen and (max-width: 1880px) {
+  .dynamic_chart {
+    width: calc(100% - 300px);
+  }
+}
+
+@media screen and (max-width: 1600px) {
+  .indicators_container {
+    width: 240px;
+  }
+}
+
+@media (max-width: 900px) {
+  .charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .charts > div:nth-of-type(3) {
+    grid-column: auto;
+  }
+
+  .indicators_container {
+    width: 100%;
+    max-width: none;
+  }
+
+  .dynamic_chart {
+    width: 100%;
+  }
+}

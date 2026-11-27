@@ -1,0 +1,47 @@
+.container {
+  font-family: 'Golos', sans-serif;
+  width: 100%;
+  background: #f6f7fa;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 1200px;
+  margin-left: 300px;
+  padding: 20px;
+  background: #f6f7fa;
+}
+
+.main_small {
+  margin-left: 104px;
+}
+
+.edit_container {
+  margin-top: 10px;
+}
+
+.heading {
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.top_container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.top_container_right {
+  display: flex;
+  gap: 12px;
+}
+
+@media screen and (max-width: 1720px) {
+  .main:not(.main_small) {
+    margin-left: 227px;
+  }
+}

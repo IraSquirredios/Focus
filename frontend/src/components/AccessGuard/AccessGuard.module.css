@@ -1,0 +1,64 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.content {
+  transition: 0.3s;
+}
+
+.content_blurred {
+  filter: blur(6px);
+  opacity: 0.7;
+  pointer-events: none;
+  user-select: none;
+  transition: 0.3s;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.banner {
+  background: white;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+
+.title_block {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.title_img {
+  width: 24px;
+  height: 24px;
+}
+
+.title_text {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+  color: #0c151d;
+}
+
+.banner_description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #767a7f;
+  margin-bottom: 12px;
+}
+
+.about_btn {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: white;
+  background-color: var(--accent-color);
+  border-radius: 8px;
+  padding: 6px 14px;
+}

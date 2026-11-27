@@ -1,0 +1,47 @@
+* {
+    color: var(--main-black);
+}
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 100px;
+}
+
+.description {
+    width: 1161px;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.info {
+    width: 320px;
+    max-width: 320px;
+    min-width: 320px;
+    /* display: inline-block; */
+}
+
+.info_container {
+    margin-bottom: 28px;
+}
+
+.info_subheading {
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.info_heading {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 28px;
+}
+
+.info_link {
+    font-family: 'Gramatika Bold';
+    font-weight: 700;
+    font-style: normal;
+}

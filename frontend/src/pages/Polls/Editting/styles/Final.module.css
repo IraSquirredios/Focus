@@ -1,0 +1,99 @@
+* {
+  color: #2e2e2e;
+}
+
+.container {
+  /* height: 100vh; */
+  width: 100vw;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  /* transition: 0.5s; */
+}
+
+.container.active {
+  overflow-y: hidden;
+  opacity: 1;
+  pointer-events: all;
+}
+
+.content {
+  overflow-y: hidden;
+  background-color: #fff;
+  width: 100%;
+  /* height: 100%; */
+  transform: scale(0.5);
+  /* transition: 0.4s all; */
+  position: relative;
+}
+
+.content.active {
+  transform: scale(1);
+}
+
+.main {
+  text-align: center;
+  padding: 36px 40px auto 40px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.img {
+  width: 360px;
+  height: 360px;
+  margin-bottom: 36px;
+}
+
+.heading {
+  margin-bottom: 12px;
+  width: 60%;
+  text-wrap: wrap;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 150%;
+}
+
+.description {
+  width: 896px;
+  font-size: 16px;
+  line-height: 150%;
+}
+
+@media screen and (max-width: 1360px) {
+  .img {
+    width: 280px;
+    height: 280px;
+  }
+
+  .heading {
+    width: 80%;
+  }
+}
+
+@media screen and (max-width: 850px) {
+  .description {
+    width: 90%;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .heading {
+    width: 90%;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .description {
+    text-align: left;
+    font-size: 14px;
+  }
+}

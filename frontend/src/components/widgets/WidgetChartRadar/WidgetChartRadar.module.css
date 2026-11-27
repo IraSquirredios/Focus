@@ -1,0 +1,39 @@
+.chart_container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.chart {
+  width: calc(100% - 16px);
+  margin-right: 16px;
+  background-color: var(--background-grey);
+  border-radius: 15px;
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: end;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+}
+
+.indicator {
+  width: 70px;
+  height: 30px;
+  /* background-color: var(--accent-color); */
+  border-radius: 5px;
+  margin-right: 14px;
+}
+
+.text {
+  color: #474747;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+}

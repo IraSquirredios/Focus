@@ -1,0 +1,38 @@
+.main {
+  /* height: 100vh; */
+  /* min-height: 1100px; */
+  margin-left: 300px;
+  padding: 16px 23px 40px 16px;
+  background: #f6f7fa;
+  min-width: 1300px;
+}
+
+.main_small {
+  margin-left: 104px;
+}
+
+@media screen and (max-width: 1720px) {
+  .main:not(.main_small) {
+    margin-left: 227px;
+  }
+}
+
+.heading {
+  margin-top: 8px;
+  margin-bottom: 20px;
+  color: var(--main-black);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 48px;
+  letter-spacing: -0.5px;
+}
+
+.top_container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.top_container_right {
+  display: flex;
+  gap: 12px;
+}

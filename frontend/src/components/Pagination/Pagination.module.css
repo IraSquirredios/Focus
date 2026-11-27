@@ -1,0 +1,26 @@
+.container { 
+  margin-top: 13px;
+}
+
+.btn {
+  background-color: #ecedf0;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.btn:hover {
+  background-color: #d1d2d3;
+}
+
+.pages button {
+  border-radius: 8px;
+  outline: none;
+}
+
+.pages button:hover {
+  background-color: #feebe6;
+}

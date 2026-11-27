@@ -1,0 +1,39 @@
+.container {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  /* padding-right: 16px; */
+}
+
+.heading {
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 8px;
+}
+
+.red {
+  color: #e65443;
+}
+
+.input_container {
+  margin-right: 16px;
+  width: calc((100% - 64px) / 4);
+}
+
+.input_text,
+.input_date {
+  padding: 12px;
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid rgb(226, 227, 230);
+  border-radius: 8px;
+}
+
+.btn {
+  width: 32px;
+  height: 32px;
+  background-image: url('/imgs/components/bin.svg');
+}

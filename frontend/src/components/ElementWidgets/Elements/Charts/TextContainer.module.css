@@ -1,0 +1,25 @@
+* {
+  color: #181b21;
+}
+
+.container {
+  background-color: #fff;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  border-radius: 16px;
+  overflow-y: scroll;
+}
+
+.heading {
+  color: #181b21;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  margin-bottom: 16px;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 24px;
+}

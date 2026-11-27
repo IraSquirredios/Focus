@@ -1,0 +1,1 @@
+module.exports={content:['./src/modules/focus/**/*.{ts,tsx}','./src/standalone.tsx'],theme:{extend:{colors:{bulma:'#242238',trunks:'#727384',beerus:'#dedee8',goku:'#fff',gohan:'#f3f4f9',piccolo:'#7055ad'}}},plugins:[]}

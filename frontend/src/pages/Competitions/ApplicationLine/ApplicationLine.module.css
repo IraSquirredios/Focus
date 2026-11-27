@@ -1,0 +1,162 @@
+* {
+  color: #181b21;
+  box-sizing: border-box;
+}
+
+.competitions_list {
+  height: calc(100vh - 255px);
+}
+
+.competition_row {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr 1fr 0.4fr 0.2fr;
+  align-items: center;
+  height: 100px;
+  border-radius: 8px;
+  padding: 32px 12px;
+  margin-bottom: 6px;
+  background-color: #f5f6f9;
+  cursor: pointer;
+}
+.competition_row:hover {
+  outline: 1px solid var(--accent-color);
+}
+
+.competition_row span:not(:nth-child(-n + 3)) {
+  text-align: center;
+}
+
+.competition_title {
+  color: #2e2e2e;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-overflow: ellipsis;
+  text-wrap: nowrap;
+  overflow: hidden;
+}
+
+.competition_stage {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.competition_date {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.competition_status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  border-radius: 6px;
+  height: 24px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+  color: #0c151d;
+  margin-bottom: 12px;
+}
+
+.employee_info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #0c151d;
+  background-color: #f5f6f9;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.employee_avatar {
+  display: flex;
+  align-items: center;
+  object-fit: cover;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.competition_btn {
+  width: 40px;
+  height: 40px;
+  background-image: url('/public/imgs/icons/edit-btn.svg');
+  margin-left: 15px;
+  z-index: 3;
+}
+
+.competition_btn:hover {
+  border: 1px solid var(--accent-color);
+  border-radius: 8px
+}
+
+.data_section {
+  margin-bottom: 20px;
+}
+
+.materials_title {
+  font-size: 20px;
+	font-weight: 600;
+	line-height: 30px;
+	color: #0C151D;
+	margin-bottom: 16px;
+}
+
+.urls_container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.file .link {
+  color: #0C151D;
+}
+
+.link {
+  width: 100%;
+  height: 40px;
+  background-color: #ECEEF4;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--accent-color);
+}
+
+.btn_download {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background-image: url('/imgs/icons/download.svg');
+  background-repeat: no-repeat;
+  background-color: #ECEEF4;
+}
+
+.challenge_line {
+  font-weight: 400;
+}
+
+.challenge_title {
+  font-weight: 600;
+}

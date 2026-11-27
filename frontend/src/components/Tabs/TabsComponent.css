@@ -1,0 +1,78 @@
+@import '@radix-ui/colors/black-alpha.css';
+@import '@radix-ui/colors/green.css';
+@import '@radix-ui/colors/mauve.css';
+@import '@radix-ui/colors/violet.css';
+
+/* reset */
+button,
+fieldset,
+input {
+  all: unset;
+}
+
+/* tabs */
+
+.TabsList {
+  flex-shrink: 0;
+  display: flex;
+  padding-bottom: 7.5px;
+  border-bottom: 1px solid rgb(226, 227, 230);
+}
+
+#TabsTrigger {
+  cursor: pointer;
+  margin-right: 8px;
+  border-radius: 8px;
+  padding: 8px 16px;
+  color: #000;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: 0px;
+}
+
+#TabsTrigger:hover,
+#TabsTrigger:hover .rt-BaseTabListTriggerInner {
+  background-color: #ecedf0;
+}
+
+#TabsTrigger[data-state='active']:hover .rt-BaseTabListTriggerInner,
+#TabsTrigger[data-state='active'] {
+  color: #fff;
+  background: var(--accent-color);
+}
+
+.rt-BaseTabListTrigger:where([data-state='active'], [data-active])::before {
+  display: none;
+}
+
+.Text {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--mauve-11);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* indicator list container */
+
+.container {
+  margin-right: 24px;
+}
+
+@media screen and (max-width: 1660px) {
+  .container {
+    margin-right: 0;
+  }
+}
+
+.container ul {
+  width: 100%;
+  /* justify-content: space-between; */
+}
+
+.content_container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}

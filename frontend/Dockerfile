@@ -1,0 +1,30 @@
+### Stage One ###
+ARG BUILDER=oven/bun:1.2.2-debian
+ARG APP_RUNNER=nginx:mainline-alpine3.18-slim
+
+FROM ${BUILDER} AS build
+
+WORKDIR /app
+
+COPY package.json bun.lock ./
+RUN bun install --frozen-lockfile
+
+COPY . .
+RUN bun run build
+
+### Stage Two ###
+FROM ${APP_RUNNER}
+ARG BUILD_VERSION
+
+COPY --from=build /app/dist /usr/share/nginx/html
+COPY entrypoint.sh /app/
+RUN chmod +x /app/entrypoint.sh
+
+ENV ENV=prod
+EXPOSE 80
+
+# Metadata
+LABEL app.version="${BUILD_VERSION}"
+
+ENTRYPOINT ["/app/entrypoint.sh"]
+CMD ["-g", "daemon off;"]

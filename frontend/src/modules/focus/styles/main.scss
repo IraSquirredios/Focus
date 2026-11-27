@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  // Moon-подобные токены
+  --piccolo: 79 117 255;
+  --bulma: 21 25 31;
+  --trunks: 122 127 135;
+  --beerus: 223 227 234;
+  --goku: 255 255 255;
+  --gohan: 246 247 250;
+  --goten: 245 246 250;
+
+  --chi-chi: 230 84 67;
+  --krillin: 208 161 48;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  max-width: 1920px;
+  margin: 0;
+
+  font-family: Arial, sans-serif;
+  color: rgb(var(--bulma));
+  background: rgb(var(--goten));
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}

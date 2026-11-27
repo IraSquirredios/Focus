@@ -1,0 +1,73 @@
+[
+  {
+    "id": "focus-title",
+    "type": "simple",
+    "description": {
+      "title": "Модуль"
+    },
+    "data": {
+      "title": "MyFocus",
+      "value": "MyFocus"
+    }
+  },
+  {
+    "id": "focus-version",
+    "type": "simple",
+    "description": {
+      "title": "Версия"
+    },
+    "data": {
+      "title": "Версия",
+      "value": "0.1.0"
+    }
+  },
+  {
+    "id": "focus-description",
+    "type": "simple",
+    "description": {
+      "title": "Описание"
+    },
+    "data": {
+      "title": "Описание",
+      "value": "Проекты и задачи сотрудников"
+    }
+  },
+  {
+    "id": "focus-submodules",
+    "type": "submodule.list",
+    "description": {
+      "title": "Подмодули"
+    },
+    "data": {
+      "submodules": [
+        {
+          "id": "overview",
+          "title": "Обзор",
+          "description": "Информация о модуле: версия, подмодули, доступность API-сервисов",
+          "status": "active"
+        },
+        { 
+          "id": "tasks", 
+          "title": "Цели и задачи", 
+          "description": "Список задач сотрудника из Сервиса заданий",
+          "status": "active" } 
+      ]
+    }
+  },
+  {
+    "id": "focus-services",
+    "type": "service.status",
+    "description": {
+      "title": "API-сервисы"
+    },
+    "data": {
+      "services": [
+        {
+          "id": "main",
+          "title": "Основной сервис focus",
+          "envKey": "VITE_FOCUS_MAIN_URL"
+        }
+      ]
+    }
+  }
+]

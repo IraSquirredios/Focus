@@ -1,0 +1,121 @@
+.filters_wrapper {
+  width: 280px;
+  width: 100%;
+  margin-top: 62px;
+  margin-left: 16px;
+  position: relative;
+}
+
+.filters_wrapper h4 {
+  font-size: 18px;
+  margin-bottom: 24px;
+}
+
+.filter_items_wrapper {
+  margin-bottom: 24px;
+}
+/* .filter_item {
+} */
+.filter_item p {
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.reset_btn {
+  font-weight: 700;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+  color: rgba(0, 78, 168, 1);
+}
+
+.btns {
+  width: 100%;
+}
+
+.submit_btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  margin-bottom: 4px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 400;
+  background: rgba(0, 78, 168, 1);
+  height: 45px;
+  vertical-align: bottom;
+}
+
+.submit_btn.hover {
+  background: rgba(0, 66, 143, 1);
+}
+
+.submit_btn:active {
+  background: rgba(0, 54, 117, 1);
+}
+
+.submit_btn:disabled {
+  background: rgba(0, 78, 168, 1);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.filter_tags {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.filter_tag {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  padding: 4px 12px 4px 12px;
+  background-color: #ecedf0;
+  border-radius: 8px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter_tag_btn {
+  width: 24px;
+  height: 24px;
+  background-image: url('/imgs/components/cross.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.checkBox_container {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.help_btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background-image: url('/imgs/main/indicator.svg');
+  background-color: #f6f7fa;
+  border-radius: 8px;
+}
+
+.indicator_description {
+  right: 0;
+  top: 55%;
+  width: 313px;
+  border-radius: 4px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  font-optical-sizing: auto;
+  padding: 12px;
+  z-index: 3;
+  position: absolute;
+  background-color: #fff;
+}

@@ -1,0 +1,212 @@
+.container {
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: flex;
+  justify-content: end;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  transition: 0.5s;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.container.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  min-width: 512px;
+  max-width: 627px;
+  background-color: white;
+  border-radius: 12px;
+  transform: scale(0.5);
+  transition: 0.4s all;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.content.active {
+  transform: scale(1);
+}
+
+.main_container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.main_image {
+  width: 48px;
+  height: 48px;
+}
+
+.main_image_small {
+  width: 32px;
+  height: 32px;
+}
+
+.title_block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 14px;
+}
+
+.title_block__border_bottom {
+  border-bottom: 1px solid #e2e5ee;
+}
+
+.title_block_status {
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.title_block_error {
+  justify-content: center;
+}
+
+.title_block div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main_title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #0c151d;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  max-width: 100%;
+  margin: 0;
+}
+
+.close_btn {
+  width: 24px;
+  height: 24px;
+  background: url('/imgs/components/cross.svg') no-repeat;
+  transform: scale(1.5);
+}
+
+.employee_info {
+  display: grid;
+  grid-template-columns: 0.3fr 1fr 1fr 1fr;
+  align-items: center;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16px;
+  color: #0c151d;
+  background-color: #f5f6f9;
+  border-radius: 8px;
+  margin-top: 10px;
+  padding: 16px;
+}
+
+.employee_avatar {
+  display: flex;
+  align-items: center;
+  object-fit: cover;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+}
+
+.employee_job {
+  padding-right: 8px;
+  overflow: hidden;
+}
+
+.employee_contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.description {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: black;
+  margin-bottom: 20px;
+}
+
+.send_btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 165px;
+  height: 36px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: white;
+  background-color: var(--accent-color);
+  border-radius: 8px;
+  margin-left: auto;
+}
+
+.btn_container {
+  display: flex;
+  gap: 24px;
+  margin-left: auto;
+}
+
+.explore_sigma {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #eceef4;
+  color: var(--accent-color);
+  width: 225px;
+}
+
+.to_employee_list {
+  width: 245px;
+}
+
+.error_title {
+  text-align: center;
+  color: var(--error-color);
+  margin: 0 auto;
+}
+
+.error_description {
+  color: #4a4a4a;
+}
+
+.error_btn {
+  background-color: #e53935;
+  color: #ffffff;
+  transition: background-color 0.2s ease;
+}
+
+.confirm_btn {
+  width: auto;
+  background-color: #eceef4;
+  color: #064cfe;
+  transition: background-color 0.2s ease;
+  padding: 8px 14px;
+}
+
+.error_btn:hover {
+  background-color: #d32f2f;
+}

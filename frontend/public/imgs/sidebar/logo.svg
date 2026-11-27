@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="500"
+     height="500"
+     viewBox="0 0 275 500">
+
+<style>
+
+.round{
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.blue{
+    fill:none;
+    stroke:#487BFE;
+    stroke-width:12;
+}
+
+
+
+.orange{
+    fill:none;
+    stroke:#FF7300;
+    stroke-width:12;
+}
+
+
+
+.label{
+    font-family:Arial;
+    font-size:36px;
+}
+
+</style>
+
+
+
+
+
+
+<g transform="translate(0 0)">
+    <path class="blue" d="M0 160 L90 20 L180 160"/>
+    <path class="blue" d="M55 160 L145 20 L235 160"/>
+    <path class="orange" d="M95 160 L185 20 L275 160"/>
+</g>
+
+
+
+</svg>

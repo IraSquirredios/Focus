@@ -1,0 +1,31 @@
+.container {
+  padding: 20px;
+  width: 287px;
+  height: 100px;
+  border-radius: 12px;
+  border: 1px solid #e2e3e6;
+  background-repeat: no-repeat;
+  background-position: left 20px center;
+  display: flex;
+  align-items: center;
+}
+
+.container:disabled {
+  opacity: 0.5;
+}
+
+.chosen {
+  border: 1px solid #f87c56;
+  background-color: #feebe6;
+}
+
+.text {
+  margin-left: 70px;
+  font-size: 16px;
+  line-height: 24px;
+  color: #595d62;
+}
+
+.chosen .text {
+  color: #181b21;
+}

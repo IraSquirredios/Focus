@@ -1,0 +1,54 @@
+* {
+  color: var(--main-black);
+}
+
+.container {
+  width: 100%;
+}
+
+.container_disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.heading {
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  margin-bottom: 8px;
+}
+
+.inputs {
+  display: flex;
+  justify-content: space-between;
+}
+
+.input {
+  width: 80px;
+  height: 48px;
+  font-family: 'Gramatika Regular';
+  padding: 12px;
+  box-sizing: border-box;
+  border: 1px solid rgb(226, 227, 230);
+  border-radius: 8px;
+  background: #fff;
+  margin-right: 8px;
+}
+
+.unit {
+  color: rgb(89, 93, 98);
+  font-family: 'Gramatika Regular';
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.slider span {
+  color: var(--accent-color);
+}
+
+.slider {
+  display: block;
+  margin-left: 10px;
+  width: 94% !important;
+}

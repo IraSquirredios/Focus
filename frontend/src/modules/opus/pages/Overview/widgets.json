@@ -1,0 +1,68 @@
+[
+  {
+    "id": "opus-title",
+    "type": "simple",
+    "description": {
+      "title": "Модуль"
+    },
+    "data": {
+      "title": "Opus",
+      "value": "Opus"
+    }
+  },
+  {
+    "id": "opus-version",
+    "type": "simple",
+    "description": {
+      "title": "Версия"
+    },
+    "data": {
+      "title": "Версия",
+      "value": "0.1.0"
+    }
+  },
+  {
+    "id": "opus-description",
+    "type": "simple",
+    "description": {
+      "title": "Описание"
+    },
+    "data": {
+      "title": "Описание",
+      "value": "Сводная информация системы"
+    }
+  },
+  {
+    "id": "opus-submodules",
+    "type": "submodule.list",
+    "description": {
+      "title": "Подмодули"
+    },
+    "data": {
+      "submodules": [
+        {
+          "id": "overview",
+          "title": "Обзор",
+          "description": "Информация о модуле: версия, подмодули, доступность API-сервисов",
+          "status": "active"
+        }
+      ]
+    }
+  },
+  {
+    "id": "opus-services",
+    "type": "service.status",
+    "description": {
+      "title": "API-сервисы"
+    },
+    "data": {
+      "services": [
+        {
+          "id": "main",
+          "title": "Оргструктура",
+          "envKey": "VITE_API_URL"
+        }
+      ]
+    }
+  }
+]

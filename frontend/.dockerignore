@@ -1,0 +1,45 @@
+# git
+.git
+.gitignore
+
+# docker
+.dockerignore
+Dockerfile
+*compose*.yml
+
+# CI
+.github
+
+# editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.sw?
+
+# deps & build
+node_modules
+dist
+dist-ssr
+coverage
+*.tsbuildinfo
+
+# logs & caches
+*.log
+.npm
+.eslintcache
+.cache
+.parcel-cache
+
+# local env (не .env.production — его генерирует CI)
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# misc
+README.md
+*.local

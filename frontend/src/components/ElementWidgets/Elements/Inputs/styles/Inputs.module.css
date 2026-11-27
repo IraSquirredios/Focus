@@ -1,0 +1,194 @@
+* {
+  font-family: 'Gramatika Regular', sans-serif;
+  color: #181b21;
+}
+
+/* .text_container {
+  z-index: -1 !important;
+} */
+
+.select_container .text_label,
+.password_label,
+.email_label,
+.tel_label,
+.select_label,
+.date_label,
+.radio_label {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.text_input,
+.password_input,
+.email_input,
+.tel_input,
+.select_input,
+.date_input {
+  width: 100%;
+  display: block;
+  margin-top: 8px;
+  border: 1px solid #e2e3e6;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.radio_option_container {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.radio_input {
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  border-radius: 9999px;
+  margin-right: 12px;
+  border: 1px solid rgba(89, 93, 98, 1);
+  box-sizing: border-box;
+}
+
+.radio_input:checked {
+  border: 1px solid var(--accent-color);
+  background-image: url('/imgs/components/radio-checked.svg');
+  background-position: center;
+}
+
+.date_input {
+  cursor: pointer;
+}
+
+.select_input {
+  width: 100%;
+  display: block;
+  margin-top: 8px;
+  border: 1px solid #e2e3e6;
+  padding: 12px 48px 12px 12px;
+  border-radius: 8px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #fff;
+  background-image: url('/imgs/icons/select-arrow-bold.svg');
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 22px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.select_input:focus {
+  outline: none;
+  border-color: var(--accent-color, #f87c56);
+  box-shadow: 0 0 0 2px rgba(248, 124, 86, 0.2);
+  background-image: url('/imgs/icons/select-arrow-bold-focus.svg');
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.input {
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  margin-right: 12px;
+  border: 1px solid rgba(89, 93, 98, 1);
+  box-sizing: border-box;
+}
+
+.inputchecked {
+  background-image: url(/imgs/employees/checkmark.svg);
+  border: none !important;
+  background-color: var(--accent-color);
+  background-position: center;
+}
+
+.text {
+  color: rgba(24, 27, 33, 1);
+}
+
+.date_error_msg {
+  margin-top: 8px;
+  color: #e65443;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.border {
+  width: 200px;
+  height: 48px;
+  border: 1px solid#E2E3E6;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.border_checked {
+  border: 1px solid rgb(248, 124, 86);
+  background: rgb(254, 235, 230);
+}
+
+.photo_upload {
+  margin-top: 8px;
+}
+
+.photo_upload_wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.photo_upload_text {
+  width: 100%;
+  border: 1px solid rgb(226, 227, 230);
+  border-radius: 8px;
+  padding: 13px 12px;
+}
+
+.photo_preview {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  width: 35px;
+  height: auto;
+  border-radius: 8px;
+}
+
+.photo_upload_button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #487BFE;
+  color: white;
+  border: 1px solid rgb(226, 227, 230);
+  border-radius: 8px;
+  width: 110px;
+  padding: 13px 20px;
+  cursor: pointer;
+}
+
+.photo_upload_button_disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  background-color: var(--background-grey);
+}
+
+@media screen and (max-width: 1720px) {
+  .select_container .text_label,
+  .password_label,
+  .email_label,
+  .tel_label,
+  .select_label,
+  .date_label,
+  .radio_label {
+    font-size: 15px;
+  }
+}

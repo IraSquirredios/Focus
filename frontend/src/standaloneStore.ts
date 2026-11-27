@@ -1,0 +1,1 @@
+import {configureStore} from '@reduxjs/toolkit';import {focusReducer} from './modules/focus/store/slices';export const store=configureStore({reducer:{focus:focusReducer},middleware:g=>g({serializableCheck:false})});export type RootState=ReturnType<typeof store.getState>;export type AppDispatch=typeof store.dispatch;

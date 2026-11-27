@@ -1,0 +1,172 @@
+.container {
+  font-family: 'Golos', sans-serif;
+  width: 100%;
+  background: #f6f7fa;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 1200px;
+  margin-left: 300px;
+  padding: 20px;
+  background: #f6f7fa;
+}
+
+.main_small {
+  margin-left: 104px;
+}
+
+.edit_container {
+  margin-top: 10px;
+}
+
+.heading_container {
+  margin-bottom: 24px;
+}
+
+.heading {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 38px;
+  margin-bottom: 4px;
+}
+
+.heading_desc {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  color: #767a7f;
+}
+
+.tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 40px;
+  margin-bottom: 24px;
+}
+
+.chips {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #f5f6f9;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.chip span {
+  margin-left: 10px;
+  color: #767a7f;
+}
+
+.chip_active {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.chip_active span {
+  color: white;
+}
+
+.chip_disable {
+  cursor: not-allowed;
+}
+
+.top_container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.top_container_right {
+  display: flex;
+  gap: 12px;
+}
+
+.button_sort {
+  flex-shrink: 0;
+  background-image: url('/imgs/components/up-down-arrows.svg');
+}
+
+.search_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  max-width: 394px;
+  width: 100%;
+}
+
+.search_input {
+  border: 1px solid rgb(226, 227, 230);
+  background: white;
+  width: 100%;
+  color: #595d62;
+  font-size: 14px;
+  line-height: 24px;
+  background-image: url('/imgs/components/search.svg');
+  border-radius: 8px;
+  background-position: left 12px center;
+  background-repeat: no-repeat;
+  padding: 8px 12px 8px 40px;
+}
+
+.search_input::placeholder {
+  color: #595d62;
+}
+
+.search_input::-webkit-input-placeholder,
+.search_input:-ms-input-placeholder {
+  color: #595d62;
+}
+
+.table_wrapper {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 16px;
+  padding: 20px 12px;
+}
+
+.table_header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 0.4fr;
+  align-items: center;
+  color: #0c151d;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  padding: 12px;
+  margin-bottom: 4px;
+}
+
+.table_header span:not(:first-child) {
+  text-align: center;
+}
+
+.competitions_list {
+  background-color: white;
+}
+
+.no_competitions {
+  font-size: 16px;
+  line-height: 24px;
+  color: #4A5665;
+  margin: auto;
+}
+
+@media screen and (max-width: 1720px) {
+  .main:not(.main_small) {
+    margin-left: 227px;
+  }
+}

@@ -1,0 +1,376 @@
+### VARIABLES ###
+variables:
+  DOCKER_BUILDKIT: '1'
+  NGINX_VERSION: 'nginx:mainline-alpine3.18-slim'
+  BUN_VERSION: 'oven/bun:1.2.2'
+  HOST_PROJECT_DIR: /srv/docker/${CI_PROJECT_PATH}
+  GET_IP_SH: 'IyEvYmluL2Jhc2gKCmV4cG9ydCBhbGlhcz0ke0NJX1BST0pFQ1RfUEFUSF9TTFVHfQphbGlhc19hc19ieXRlYXJyYXk9JChlY2hvIC1uICRhbGlhcyB8IHNoYTI1NnN1bSB8IGhlYWQgLWMgOCB8IHh4ZCAtciAtcCB8IG9kIC1BbiAtdHUxIHwgdHIgJ1xuJyAnICcpCmFsaWFzX2FzX2J5dGVhcnJheT0oJGFsaWFzX2FzX2J5dGVhcnJheSkKYWxpYXNfYXNfYnl0ZWFycmF5WzBdPTEyNwpmaW5hbF9pcD0kKGVjaG8gJHthbGlhc19hc19ieXRlYXJyYXlbQF19IHwgYXdrICd7cHJpbnRmICIlZC4lZC4lZC4lZFxuIiwgJDEsICQyLCAkMywgJDR9JykKZWNobyAkZmluYWxfaXAKCg=='
+  CONTAINER_IMAGE: ${CI_REGISTRY_IMAGE}:dev
+  CONTAINER_NAME: ${CI_PROJECT_PATH_SLUG}
+  COMPOSE_NAME: ${CI_PROJECT_ROOT_NAMESPACE}
+  PROD_REGISTRY_REPO: docker.infra.cloveri.com/sigma/production
+
+### TEMPLATES ###
+.ssh-add: &ssh-add
+  - eval $(ssh-agent -s) > /dev/null 2>&1
+  - echo $GATE_KEY | base64 -d | ssh-add - > /dev/null 2>&1
+  - echo $HOST_KEY | base64 -d | ssh-add - > /dev/null 2>&1
+
+### PIPELINE ###
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+stages:
+  - init
+  - test
+  - build
+  - build_prod
+  - deploy
+
+init:
+  stage: init
+  tags: [docker]
+  script: # Update docker credetionals
+    - echo CI_REGISTRY_IMAGE=$(echo $CI_REGISTRY_IMAGE | sed -r "s/(.*):8090(.*)/\1\2/") >> build.env
+    - echo CI_REGISTRY=$(echo $CI_REGISTRY | sed -r "s/(.*):8090(.*)/\1\2/") >> build.env
+    - echo SERVICE_IP=$(echo $GET_IP_SH | base64 -d | bash) >> build.env
+  artifacts:
+    reports:
+      dotenv: build.env
+
+test-build:
+  stage: test
+  tags: [docker]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull $CI_REGISTRY_IMAGE:latest || true
+  script:
+    - cp $ENV_FILE ./.env.production
+    - > #
+      docker build --cache-from $CI_REGISTRY_IMAGE:latest
+      --tag $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA
+      --build-arg BUILDER=${DOCKER_HUB_MIRROR}${BUN_VERSION}-alpine 
+      --build-arg APP_RUNNER=${NGINX_VERSION} 
+      --build-arg BUILD_VERSION=${CI_COMMIT_SHORT_SHA} .
+  after_script:
+    - docker rmi $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA || true
+    - if [ $(df / --output='pcent' | grep -o "[0-9]*") -gt 80 ]; then docker system prune -f; fi
+
+lint:
+  stage: test
+  tags: [docker]
+  rules:
+    - if: $CI_COMMIT_BRANCH != "master"
+  allow_failure: true
+  script:
+    - > #
+      docker create --rm --name bunlint-${CI_COMMIT_SHORT_SHA} ${DOCKER_HUB_MIRROR}${BUN_VERSION}-debian 
+      bash -c "bunx @biomejs/biome lint --colors=force" > /dev/null &&
+      docker cp ./ bunlint-${CI_COMMIT_SHORT_SHA}:/home/bun/app > /dev/null
+    - docker start -a bunlint-${CI_COMMIT_SHORT_SHA}
+  after_script:
+    - if [ $(df / --output='pcent' | grep -o "[0-9]*") -gt 80 ]; then docker system prune -f; fi
+
+.build-image:
+  stage: build
+  tags: [docker]
+  variables:
+    BUILD_VERSION: $CI_COMMIT_SHORT_SHA
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH =~ /^cicd.*/
+      when: manual
+    - if: $CI_COMMIT_TAG
+      variables:
+        BUILD_VERSION: $CI_COMMIT_TAG
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    # Сохраняем предыдущий образ окружения для отката
+    - docker pull $CI_REGISTRY_IMAGE:${IMAGE_TAG} || true
+    - docker tag $CI_REGISTRY_IMAGE:${IMAGE_TAG} $CI_REGISTRY_IMAGE:old-${IMAGE_TAG} || true
+    - docker push $CI_REGISTRY_IMAGE:old-${IMAGE_TAG} || true
+  script:
+    - test -f "$ENV_FILE" || { echo "ENV_FILE не является файлом — проверь тип в GitLab Variables (должен быть File)"; exit 1; }
+    - cp "$ENV_FILE" ./.env.production
+    - > #
+      docker build --cache-from $CI_REGISTRY_IMAGE:old-${IMAGE_TAG}
+      --tag $CI_REGISTRY_IMAGE:${IMAGE_TAG}
+      --build-arg BUILDER=${DOCKER_HUB_MIRROR}${BUN_VERSION}-alpine
+      --build-arg APP_RUNNER=${DOCKER_HUB_MIRROR}${NGINX_VERSION}
+      --build-arg BUILD_VERSION=${BUILD_VERSION} .
+    - docker push $CI_REGISTRY_IMAGE:${IMAGE_TAG}
+  after_script:
+    - if [ $(df / --output='pcent' | grep -o "[0-9]*") -gt 80 ]; then docker system prune -f; fi
+
+
+# ============================================================
+# MODULE TEMPLATES
+# ============================================================
+# Шаблоны для сборки и деплоя dev-модулей на ветках `dev.<module>`.
+#
+# Новый модуль = скопировать 2 блока ниже (build + deploy),
+# поменять MODULE, environment.name и DOCKER_COMPOSE_PORT.
+# ============================================================
+.module-build:
+  stage: build
+  tags: [docker]
+  variables:
+    BUILD_VERSION: $CI_COMMIT_SHORT_SHA
+  resource_group: prod-registry-push
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull $CI_REGISTRY_IMAGE:${MODULE}-dev || true
+    - docker tag $CI_REGISTRY_IMAGE:${MODULE}-dev $CI_REGISTRY_IMAGE:old-${MODULE}-dev || true
+    - docker push $CI_REGISTRY_IMAGE:old-${MODULE}-dev || true
+  script:
+    - cp "$ENV_FILE" ./.env.production
+    - > #
+      docker build --cache-from $CI_REGISTRY_IMAGE:old-${MODULE}-dev
+      --tag $CI_REGISTRY_IMAGE:${MODULE}-dev
+      --build-arg BUILDER=${DOCKER_HUB_MIRROR}${BUN_VERSION}-alpine
+      --build-arg APP_RUNNER=${DOCKER_HUB_MIRROR}${NGINX_VERSION}
+      --build-arg BUILD_VERSION=${BUILD_VERSION} .
+    - docker push $CI_REGISTRY_IMAGE:${MODULE}-dev
+  after_script:
+    - if [ $(df / --output='pcent' | grep -o "[0-9]*") -gt 80 ]; then docker system prune -f; fi
+
+
+.module-deploy:
+  stage: deploy
+  tags: [docker]
+  variables:
+    HOST_PROJECT_DIR: /srv/docker/${CI_PROJECT_PATH}-${MODULE}-dev
+    CONTAINER_NAME: ${CI_PROJECT_NAME}-${MODULE}-dev
+    COMPOSE_NAME: ${CI_PROJECT_NAME}-${MODULE}-dev
+    CONTAINER_IMAGE: ${CI_REGISTRY_IMAGE}:${MODULE}-dev
+  before_script:
+    - *ssh-add
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - > # Make project dir
+      ssh -F $SSH_CONF cloveri.host "mkdir -p ${HOST_PROJECT_DIR} || true"
+    - rsync --delete -auzvpe "ssh -F $SSH_CONF" compose-deploy.yml cloveri.host:${HOST_PROJECT_DIR}/docker-compose.yml
+    - > # Set env vars and run container
+      ssh -F $SSH_CONF cloveri.host "
+        docker network inspect sigma-modules > /dev/null 2>&1 || docker network create sigma-modules &&
+        echo IMAGE=$CONTAINER_IMAGE > ${HOST_PROJECT_DIR}/.env &&
+        echo CONTAINER_NAME=$CONTAINER_NAME >> ${HOST_PROJECT_DIR}/.env &&
+        echo COMPOSE_NAME=$COMPOSE_NAME >> ${HOST_PROJECT_DIR}/.env &&
+        echo PORT=$DOCKER_COMPOSE_PORT >> ${HOST_PROJECT_DIR}/.env &&
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+        cd ${HOST_PROJECT_DIR} && docker compose pull && docker compose up -d "
+
+
+build-image-dev:
+  extends: .build-image
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH =~ /^cicd.*/
+      when: manual
+  environment:
+    name: dev
+    action: prepare
+  variables:
+    IMAGE_TAG: dev
+
+
+#   Блок для сборки образов под отдельные домены
+.build-image-prod-template:
+  extends: .build-image
+  stage: build_prod
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+    - if: $CI_COMMIT_TAG
+
+build-image-prod-hr1:
+  extends: .build-image-prod-template
+  environment:
+    name: prod/hr.eitica
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-eitica
+
+build-image-prod-hr2:
+  extends: .build-image-prod-template
+  environment:
+    name: prod/hr.kupno
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-kupno
+
+build-image-prod-hr3:
+  extends: .build-image-prod-template
+  environment:
+    name: prod/team.sigma
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-sigma
+
+build-image-prod-hr4:
+  extends: .build-image-prod-template
+  environment:
+    name: prod/devushki
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-devushki
+
+
+deploy-job:
+  stage: deploy
+  tags: [docker]
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH =~ /^cicd.*/
+      when: manual
+  variables:
+    DOCKER_COMPOSE_PORT: '${SERVICE_IP}:8080'
+  before_script:
+    - *ssh-add
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+  script:
+    - echo $SERVICE_IP
+    - > # Make project dir
+      ssh -F $SSH_CONF cloveri.host "mkdir -p ${HOST_PROJECT_DIR} || true"
+    - rsync --delete -auzvpe "ssh -F $SSH_CONF" compose-deploy.yml cloveri.host:${HOST_PROJECT_DIR}/docker-compose.yml
+    - > # Set env vars and run container
+      ssh -F $SSH_CONF cloveri.host "
+        docker network inspect sigma-modules > /dev/null 2>&1 || docker network create sigma-modules &&
+        echo IMAGE=$CONTAINER_IMAGE > ${HOST_PROJECT_DIR}/.env &&
+        echo CONTAINER_NAME=$CONTAINER_NAME >> ${HOST_PROJECT_DIR}/.env &&
+        echo COMPOSE_NAME=$COMPOSE_NAME >> ${HOST_PROJECT_DIR}/.env &&
+        echo PORT=$DOCKER_COMPOSE_PORT >> ${HOST_PROJECT_DIR}/.env &&
+        docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
+        cd ${HOST_PROJECT_DIR} && docker compose pull && docker compose up -d "
+
+
+.push-to-prod-template:
+  stage: deploy
+  tags: [docker]
+  resource_group: prod-registry-push
+  rules:
+    - if: $CI_COMMIT_BRANCH == "master"
+  before_script:
+    # Сохраняем предыдущий прод-образ окружения для отката
+    - docker login -u $PROD_REGISTRY_USER -p $PROD_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull $PROD_REGISTRY_REPO/$CI_PROJECT_NAME:${IMAGE_TAG} || true
+    - docker tag $PROD_REGISTRY_REPO/$CI_PROJECT_NAME:${IMAGE_TAG} $PROD_REGISTRY_REPO/$CI_PROJECT_NAME:old-${IMAGE_TAG} || true
+    - docker push $PROD_REGISTRY_REPO/$CI_PROJECT_NAME:old-${IMAGE_TAG} || true
+  script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker pull $CI_REGISTRY_IMAGE:${IMAGE_TAG}
+    - docker tag $CI_REGISTRY_IMAGE:${IMAGE_TAG} $PROD_REGISTRY_REPO/$CI_PROJECT_NAME:${IMAGE_TAG}
+    - docker login -u $PROD_REGISTRY_USER -p $PROD_REGISTRY_PASSWORD $CI_REGISTRY
+    - docker push $PROD_REGISTRY_REPO/$CI_PROJECT_NAME:${IMAGE_TAG}
+
+push-to-prod-hr1:
+  extends: .push-to-prod-template
+  environment:
+    name: prod/hr.eitica
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-eitica
+
+push-to-prod-hr2:
+  extends: .push-to-prod-template
+  environment:
+    name: prod/hr.kupno
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-kupno
+
+push-to-prod-hr3:
+  extends: .push-to-prod-template
+  environment:
+    name: prod/team.sigma
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-sigma
+
+push-to-prod-hr4:
+  extends: .push-to-prod-template
+  environment:
+    name: prod/devushki
+    action: prepare
+  variables:
+    IMAGE_TAG: prod-devushki
+
+# ============================================================
+# MODULES
+# ============================================================
+# Каждый модуль — 2 джобы, extends от .module-build / .module-deploy.
+# Новый модуль = скопировать 2 блока ниже, поменять MODULE и PORT.
+#
+# Известные модули:
+#   boost — порт 8100
+#   opus - порт 8101
+# ============================================================
+build-image-boost:
+  extends: .module-build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev.boost"
+  environment:
+    name: dev.boost
+    action: prepare
+  variables:
+    MODULE: boost
+
+deploy-boost:
+  extends: .module-deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev.boost"
+  environment:
+    name: dev.boost
+    action: start
+  variables:
+    MODULE: boost
+    DOCKER_COMPOSE_PORT: 127.0.0.1:8100
+
+build-image-opus:
+  extends: .module-build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev.opus"
+  environment:
+    name: dev.opus
+    action: prepare
+  variables:
+    MODULE: opus
+
+deploy-opus:
+  extends: .module-deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev.opus"
+  environment:
+    name: dev.opus
+    action: start
+  variables:
+    MODULE: opus
+    DOCKER_COMPOSE_PORT: 127.0.0.1:8101
+
+build-image-focus:
+  extends: .module-build
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev.focus"
+  environment:
+    name: dev.focus
+    action: prepare
+  variables:
+    MODULE: focus
+
+deploy-focus:
+  extends: .module-deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev.focus"
+  environment:
+    name: dev.focus
+    action: start
+  variables:
+    MODULE: focus
+    DOCKER_COMPOSE_PORT: 127.0.0.1:8102
+

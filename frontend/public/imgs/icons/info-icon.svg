@@ -1,0 +1,37 @@
+<svg width="315" height="150" viewBox="0 0 315 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Иконка "i" в правом верхнем углу -->
+  <rect x="270" y="0" width="24" height="24" rx="4" fill="#487BFE"/>
+  <path d="M282.5 14.85C282.5 14.5739 282.276 14.35 282 14.35C281.724 14.35 281.5 14.5739 281.5 14.85H282H282.5ZM281.5 15.5625C281.5 15.8386 281.724 16.0625 282 16.0625C282.276 16.0625 282.5 15.8386 282.5 15.5625H282H281.5ZM282 13.2469L281.626 12.9153C281.545 13.0068 281.5 13.1247 281.5 13.2469H282ZM282 14.85H281.5V15.5625H282H282.5V14.85H282ZM279.863 10.575H280.363C280.363 9.67063 281.096 8.9375 282 8.9375V8.4375V7.9375C280.543 7.9375 279.363 9.11835 279.363 10.575H279.863ZM282 8.4375V8.9375C282.904 8.9375 283.638 9.67063 283.638 10.575H284.138H284.638C284.638 9.11835 283.457 7.9375 282 7.9375V8.4375ZM282 13.2469H281.5V13.425H282H282.5V13.2469H282ZM284.138 10.575H283.638C283.638 10.9164 283.414 11.2663 282.976 11.6867C282.764 11.8898 282.533 12.0815 282.294 12.2862C282.063 12.483 281.82 12.6955 281.626 12.9153L282 13.2469L282.374 13.5784C282.517 13.4173 282.71 13.2461 282.943 13.0465C283.168 12.8546 283.43 12.6371 283.668 12.4081C284.13 11.9646 284.638 11.3594 284.638 10.575H284.138ZM289.125 12H288.625C288.625 15.6589 285.659 18.625 282 18.625V19.125V19.625C286.211 19.625 289.625 16.2112 289.625 12H289.125ZM282 19.125V18.625C278.341 18.625 275.375 15.6589 275.375 12H274.875H274.375C274.375 16.2112 277.789 19.625 282 19.625V19.125ZM274.875 12H275.375C275.375 8.34111 278.341 5.375 282 5.375V4.875V4.375C277.789 4.375 274.375 7.78883 274.375 12H274.875ZM282 4.875V5.375C285.659 5.375 288.625 8.34111 288.625 12H289.125H289.625C289.625 7.78883 286.211 4.375 282 4.375V4.875Z" fill="white"/>
+
+  <!-- Основная карточка с тенью и текстом -->
+  <g filter="url(#filter0_dd_2019_4731)">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M280.586 33.4142C281.367 32.6332 282.633 32.6332 283.414 33.4142L290 40L274 40L280.586 33.4142Z" fill="white"/>
+    <rect x="1.5" y="40.5" width="312" height="90" rx="11.5" fill="white"/>
+    <rect x="1.5" y="40.5" width="312" height="90" rx="11.5" stroke="white"/>
+
+    <!-- Ссылка с текстом -->
+    
+      <text x="157" y="90" font-family="Golos, sans-serif" font-size="12" fill="#484c4f" text-anchor="middle">
+        <tspan x="157" dy="0">Максимальный размер — 10 МБ</tspan>
+      </text>
+    
+  </g>
+
+  <defs>
+    <filter id="filter0_dd_2019_4731" x="0" y="31" width="315" height="119" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset/>
+      <feGaussianBlur stdDeviation="0.5"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.4 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_2019_4731"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feMorphology radius="6" operator="erode" in="SourceAlpha" result="effect2_dropShadow_2019_4731"/>
+      <feOffset dy="6"/>
+      <feGaussianBlur stdDeviation="3"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0"/>
+      <feBlend mode="normal" in2="effect1_dropShadow_2019_4731" result="effect2_dropShadow_2019_4731"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_2019_4731" result="shape"/>
+    </filter>
+  </defs>
+</svg>

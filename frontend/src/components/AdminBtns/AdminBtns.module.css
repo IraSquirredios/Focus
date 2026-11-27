@@ -1,0 +1,28 @@
+.btns_container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+}
+
+.back_btn,
+.save_btn {
+  width: 300px;
+  font-size: 14px;
+  line-height: 24px;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.back_btn {
+  background-color: #f6f7fa;
+}
+
+.save_btn {
+  color: #fff;
+  background-color: #004ea8;
+}
+
+.save_btn:disabled {
+  opacity: 50%;
+}

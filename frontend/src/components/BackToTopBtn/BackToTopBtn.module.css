@@ -1,0 +1,27 @@
+.btn {
+  width: 48px;
+  height: 48px;
+  background-image: url('/imgs/components/arrow-up.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 24px;
+  border-radius: 8px;
+  box-shadow: 0px 6px 6px -6px rgba(0, 0, 0, 0.16), 0px 0px 1px 0px rgba(0, 0, 0, 0.4);
+  background-color: #fff;
+  position: fixed;
+  bottom: 44px;
+  right: 44px;
+  z-index: 2;
+}
+
+.btn:hover {
+  background-color: #e2e3e6;
+}
+
+.btn:active {
+  background-color: #d1d2d3;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+}

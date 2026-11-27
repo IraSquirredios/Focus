@@ -1,0 +1,188 @@
+/* table */
+
+.container {
+  height: calc(100vh - 160px);
+  overflow-y: hidden;
+  overflow-x: hidden;
+}
+
+.table_headings {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+  margin-bottom: 6px;
+  padding: 0 16px;
+}
+
+/* .table {
+  background-color: red;
+  height: calc(100vh - 500px);
+} */
+
+.table {
+  max-height: calc(100vh - 400px);
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+.table::-webkit-scrollbar {
+  /* WebKit */
+  width: 0;
+  height: 0;
+}
+
+.heading,
+.hist_heading {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  margin-right: 16px;
+}
+
+.heading:first-of-type {
+  /* margin-left: 16px; */
+  min-width: 935px;
+}
+.heading:nth-of-type(2) {
+  min-width: 320px;
+}
+.heading:nth-of-type(3) {
+  min-width: 150px;
+}
+
+.heading_hidden {
+  min-width: 32px;
+}
+
+.row {
+  padding: 20px 16px;
+  display: flex;
+  justify-content: space-between;
+  background-color: #f6f7fa;
+  margin-bottom: 4px;
+  border-radius: 8px;
+}
+
+.skill_name,
+.skill_value,
+.skill_date {
+  margin-right: 16px;
+}
+
+.skill_name {
+  min-width: 935px;
+}
+.skill_value {
+  min-width: 320px;
+}
+.skill_date {
+  min-width: 150px;
+  min-width: 150px;
+  /* margin-right: 64px; */
+}
+
+.skill_btn {
+  width: 32px;
+  height: 32px;
+  /* background: url('/imgs/components/arrow-right.svg'); */
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.skill_btn:hover {
+  border-radius: 8px;
+  background-color: #e2e3e6;
+}
+
+@media screen and (max-width: 1580px) {
+  .heading:first-of-type,
+  .skill_name {
+    min-width: 600px;
+  }
+}
+
+/* history_table */
+
+.row_not_shown {
+  opacity: 0.5;
+}
+
+.hist_heading:first-of-type {
+  min-width: 485px;
+}
+
+.hist_heading:nth-of-type(2) {
+  width: 320px;
+}
+.hist_heading:nth-of-type(3),
+.hist_heading:nth-of-type(4),
+.hist_heading:nth-of-type(5),
+.hist_heading:nth-of-type(6) {
+  width: 150px;
+}
+
+.hist_heading:nth-of-type(6) {
+  margin-right: 0;
+}
+
+.history_skill_name,
+.history_skill_value,
+.history_skill_date,
+.history_skill_assessor_type,
+.history_skill_tool {
+  margin-right: 16px;
+}
+
+.history_skill_name {
+  min-width: 485px;
+}
+.history_skill_value {
+  min-width: 320px;
+}
+.history_skill_date,
+.history_skill_assessor_type,
+.history_skill_tool,
+.history_skill_btn {
+  min-width: 150px;
+}
+
+.history_skill_btn {
+  display: flex;
+  justify-content: center;
+}
+
+.btns_container {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+}
+
+.back_btn,
+.save_btn {
+  width: 300px;
+  font-size: 14px;
+  line-height: 24px;
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.back_btn {
+  background-color: #f6f7fa;
+}
+
+.save_btn {
+  color: #fff;
+  background-color: #004ea8;
+}
+
+.save_btn:disabled {
+  opacity: 50%;
+}
+
+@media screen and (max-width: 1580px) {
+  .hist_heading:first-of-type,
+  .history_skill_name {
+    min-width: 300px;
+  }
+}

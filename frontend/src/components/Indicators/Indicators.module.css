@@ -1,0 +1,70 @@
+.indicator_list {
+  min-width: 230px;
+  width: 100%;
+  max-width: 280px;
+  height: fit-content;
+  padding: 4px;
+  margin-top: 24.5px;
+  border-radius: 12px;
+  box-shadow: 0px 0px 1px 0px rgba(0, 0, 0, 0.4);
+  background: #fff;
+}
+
+.indicator_item {
+  position: relative;
+  overflow: visible;
+  text-wrap: wrap;
+}
+
+.indicator_btn {
+  border-radius: 8px;
+  width: 100%;
+  padding: 8px 8px 8px 12px;
+  color: var(--main-black);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.indicator_btn_active,
+.indicator_btn:hover {
+  background-color: var(--accent-color-pale);
+}
+
+.info_btn {
+  border-radius: 4px;
+  top: 8px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  background-image: url('/imgs/main/indicator.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.info_btn:hover {
+  background-image: url('/imgs/main/indicator-hover.svg');
+}
+
+.info_btn_active,
+.info_btn_active:hover {
+  background-color: var(--accent-color);
+  background-image: url('/imgs/main/indicator-active.svg');
+}
+
+.indicator_description {
+  right: 0;
+  top: calc(100% + 10px);
+  width: 313px;
+  border-radius: 4px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  font-optical-sizing: auto;
+  padding: 12px;
+  z-index: 2;
+  position: absolute;
+  background-color: #fff;
+}

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "boost-title",
+    "type": "simple",
+    "description": {
+      "title": "Модуль"
+    },
+    "data": {
+      "title": "Boost",
+      "value": "Boost"
+    }
+  },
+  {
+    "id": "boost-version",
+    "type": "simple",
+    "description": {
+      "title": "Версия"
+    },
+    "data": {
+      "title": "Версия",
+      "value": "0.1.0"
+    }
+  },
+  {
+    "id": "boost-description",
+    "type": "simple",
+    "description": {
+      "title": "Описание"
+    },
+    "data": {
+      "title": "Описание",
+      "value": "Геймификация работы сотрудников"
+    }
+  },
+  {
+    "id": "boost-submodules",
+    "type": "submodule.list",
+    "description": {
+      "title": "Подмодули"
+    },
+    "data": {
+      "submodules": [
+        {
+          "id": "overview",
+          "title": "Обзор",
+          "description": "Информация о модуле: версия, подмодули, доступность API-сервисов",
+          "status": "active"
+        }
+      ]
+    }
+  },
+  {
+    "id": "boost-services",
+    "type": "service.status",
+    "description": {
+      "title": "API-сервисы"
+    },
+    "data": {
+      "services": [
+        {
+          "id": "planka",
+          "title": "Планка",
+          "envKey": "VITE_BOOST_PLANKA_URL"
+        },
+        {
+          "id": "main",
+          "title": "Основной сервис boost",
+          "envKey": "VITE_BOOST_MAIN_URL"
+        }
+      ]
+    }
+  }
+]

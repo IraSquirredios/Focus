@@ -1,0 +1,55 @@
+.person {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgb(226, 227, 230);
+}
+
+.btn_container {
+  margin-left: auto;
+}
+
+.person_title {
+  display: flex;
+  align-items: center;
+}
+
+.person_heading {
+  margin-bottom: 4px;
+  margin-right: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.5px;
+}
+
+.leader_plaque {
+  height: fit-content;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  border-radius: 20px;
+  background: #5cba61;
+  padding-left: 12px;
+  padding-right: 12px;
+  width: fit-content;
+}
+
+.person_description {
+  color: #595d62;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.person_btn_download {
+  width: 48px;
+  height: 48px;
+  background-image: url('/imgs/employees/employee/download_btn.svg');
+  background-repeat: no-repeat;
+  background-size: 100%;
+  margin-left: auto;
+}

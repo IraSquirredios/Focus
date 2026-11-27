@@ -1,0 +1,14 @@
+.link {
+  display: block;
+  margin-top: 16px;
+  background-image: url('/imgs/main/stats/top_right_arrow.svg');
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  background-size: 24px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  border-radius: 12px;
+  padding: 20px;
+  padding-right: 24px;
+}

@@ -1,0 +1,21 @@
+.omni-notification-card {
+  --omni-nf-color-base: var(--accent-color);
+}
+
+/** Пришлось использовать path и !important, потому что в вашем проекте 
+** они переопределяются и перекрывают цвета карточки.
+
+** Цвет меняется исключительно в карточке уведомления, 
+** в остальных местах остается как вы указали
+*/
+.omni-notification-card path {
+  color: var(--omni-nf-color-icon) !important;
+}
+
+/** Чтобы долго в документацию не лезть, для изменения цвета иконки закрытия 
+** используйте эту конструкцию ниже
+*/
+
+/* .omni-notification-card__close path {
+    color: blue !important;
+} */

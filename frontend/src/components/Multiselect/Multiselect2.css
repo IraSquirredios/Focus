@@ -1,0 +1,102 @@
+.label {
+  font-size: 16px;
+  line-height: 24px;
+  margin-bottom: 8px;
+}
+
+.multiselect_container {
+  width: clamp(330px, 50%, 600px);
+  min-width: 0;
+}
+
+.multiselect_container .p-multiselect {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  background-color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgb(226, 227, 230);
+}
+
+.p-multiselect-panel {
+  overflow-y: scroll;
+  background-color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow:
+    0px 0px 1px 0px rgba(0, 0, 0, 0.4),
+    0px 8px 24px -6px rgba(0, 0, 0, 0.16);
+}
+
+.p-multiselect-header button {
+  display: none;
+}
+
+.p-checkbox-input {
+  z-index: 100;
+}
+
+.p-multiselect-select-all .p-checkbox-input {
+  width: 14px;
+  cursor: pointer;
+}
+
+.p-multiselect-select-all .p-checkbox-input:checked {
+  z-index: 100;
+  padding: 7px;
+}
+
+.p-multiselect-select-all {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  padding: 8px 0 12px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.p-multiselect-select-all .p-checkbox-box {
+  margin-left: -14px;
+}
+
+.p-checkbox {
+  margin-right: 24px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  display: flex;
+}
+
+.p-checkbox-box {
+  z-index: 50;
+  background-color: var(--accent-color);
+  background-image: url('/imgs/employees/checkmark.svg');
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.p-checkbox-box svg {
+  opacity: 0;
+}
+
+.p-multiselect-item {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  padding: 8px 0 12px;
+  font-size: 14px;
+  line-height: 20px;
+  cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.p-multiselect-item > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
